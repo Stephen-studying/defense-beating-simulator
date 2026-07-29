@@ -1,17 +1,18 @@
 <div align="center">
 
-# 针对性答辩模拟器
+# 🛡️ defense-beating-simulator
 
-**项目答辩证据链审查与连续追问 Agent Skill**
+### 针对性答辩模拟器
 
-先核对“项目说法有没有证据”，再模拟评委追问，最后给出稳妥回答和材料修复动作。
+**先审查项目证据链，再生成连续追问、稳妥回答与材料修复动作。**
 
-[![许可证](https://img.shields.io/badge/许可证-MIT-111827)](LICENSE)
-[![类型](https://img.shields.io/badge/类型-Agent%20Skill-2563eb)](SKILL.md)
-[![兼容](https://img.shields.io/badge/兼容-Codex%20%7C%20Claude%20%7C%20Gemini%20%7C%20Copilot-16a34a)](#兼容性)
-[![验证](https://img.shields.io/badge/验证-Python%20标准库-0f766e)](#项目验证)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-defense--beating--simulator-4F46E5)](SKILL.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](scripts)
+[![Validation](https://img.shields.io/badge/validation-standard%20library-16A34A)](#项目验证)
+[![Evidence First](https://img.shields.io/badge/core-evidence--first-0F766E)](#核心能力)
+[![License](https://img.shields.io/badge/license-MIT-F59E0B)](LICENSE)
 
-[核心能力](#核心能力) · [实际案例](#实际案例) · [快速开始](#快速开始) · [安装](#安装) · [仓库结构](#仓库结构) · [English](README.en.md)
+[快速理解](#30-秒看懂) · [核心能力](#核心能力) · [实际案例](#实际案例) · [快速开始](#快速开始) · [安装](#安装)
 
 </div>
 
@@ -21,9 +22,9 @@
 
 `defense-beating-simulator` 不是普通的“答辩问题生成器”。它先审查 README、PPT、报告、代码结构、数据说明和结果图中的证据链，再决定哪些问题值得追问。
 
-```text
-项目说法 → 材料证据 → 证据缺口 → 答辩风险 → 连续追问 → 稳妥回答 → 材料修复
-```
+> **① 核对说法** → **② 定位证据** → **③ 识别缺口** → **④ 连续追问** → **⑤ 稳妥修复**
+>
+> Claim-Evidence Matrix · 风险分级 · 2–4 层追问 · 防夸大回答 · 材料修改动作
 
 默认结果直接在对话中反馈，不会擅自生成一批 Markdown 文件。只有用户明确要求导出时，才使用 `assets/` 中的模板生成材料包。
 
