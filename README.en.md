@@ -1,34 +1,35 @@
 <div align="center">
 
-# Targeted Defense Simulator
+# 🛡️ defense-beating-simulator
 
-**A project-defense red-team skill for evidence review, follow-up questioning, and answer preparation.**
+### Targeted Defense Simulator
 
-Audit the evidence behind project claims before generating questions, safe answers, and repair actions.
+**Audit the evidence behind project claims before generating follow-up questions, defensible answers, and material repairs.**
 
-[![License](https://img.shields.io/badge/license-MIT-111827)](LICENSE)
-[![Type](https://img.shields.io/badge/type-Agent%20Skill-2563eb)](SKILL.md)
-[![Agents](https://img.shields.io/badge/agents-Codex%20%7C%20Claude%20%7C%20Gemini%20%7C%20Copilot-16a34a)](#compatibility)
+[Chinese version](README.md) · English
 
-[What it does](#what-it-does) · [Quick start](#quick-start) · [Install](#install) · [Compatibility](#compatibility) · [中文](README.md)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-defense--beating--simulator-4F46E5)](SKILL.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](scripts)
+[![Validation](https://img.shields.io/badge/validation-Python%20standard%20library-16A34A)](#validate)
+[![Evidence First](https://img.shields.io/badge/core-evidence--first-0F766E)](#what-it-does)
+[![License](https://img.shields.io/badge/license-MIT-F59E0B)](LICENSE)
+
+[Overview](#what-it-does) · [Quick start](#quick-start) · [Best for](#best-for) · [Installation](#install) · [Limitations](#limitations)
 
 </div>
 
 ---
 
-Package and skill ID: `defense-beating-simulator`
-
-Chinese display name: `针对性答辩模拟器`
+## What It Does
 
 This is not a generic defense-question generator. It starts by checking whether README files, slides, reports, code structure, data notes, and result figures can support the project's claims.
 
-```text
-Claims → Evidence → Gaps → Risks → Follow-up questions → Safe answers → Material repairs
-```
+> **① Audit claims** → **② Locate evidence** → **③ Identify gaps** → **④ Run follow-ups** → **⑤ Repair safely**
+>
+> Claim-evidence matrix · risk ranking · two-to-four-level questioning · defensible wording · material edits
 
 The default output is structured chat feedback. Files are exported only when the user explicitly requests them.
 
-## What It Does
 
 1. Builds a Claim-Evidence Matrix with separate evidence-status and risk-basis labels.
 2. Ranks up to five material gaps that are most likely to hurt the defense.
@@ -58,7 +59,7 @@ ask three levels of follow-up questions, then provide safe answers and repair ac
 Do not invent information that is absent from my materials.
 ```
 
-Questioning intensity can be selected as `先热个身` (warm-up), `开始挑刺` (standard review), or `严刑拷打` (high-pressure review). Intensity changes tone and depth, not the evidence standard.
+Questioning intensity can be set to warm-up, standard review, or high-pressure review. Intensity changes tone and depth, not the evidence standard.
 
 ## Best For
 
