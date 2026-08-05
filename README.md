@@ -6,11 +6,13 @@
 
 **先审查项目证据链，再生成连续追问、稳妥回答与材料修复动作。**
 
-[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-defense--beating--simulator-4F46E5)](SKILL.md)
+简体中文 · [英文版](README.en.md)
+
+[![智能体技能](https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%80%E8%83%BD-4F46E5)](SKILL.md)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](scripts)
-[![Validation](https://img.shields.io/badge/validation-standard%20library-16A34A)](#项目验证)
-[![Evidence First](https://img.shields.io/badge/core-evidence--first-0F766E)](#核心能力)
-[![License](https://img.shields.io/badge/license-MIT-F59E0B)](LICENSE)
+[![验证](https://img.shields.io/badge/%E9%AA%8C%E8%AF%81-Python%20%E6%A0%87%E5%87%86%E5%BA%93-16A34A)](#项目验证)
+[![证据优先](https://img.shields.io/badge/%E6%A0%B8%E5%BF%83-%E8%AF%81%E6%8D%AE%E4%BC%98%E5%85%88-0F766E)](#核心能力)
+[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-F59E0B)](LICENSE)
 
 [快速理解](#30-秒看懂) · [核心能力](#核心能力) · [实际案例](#实际案例) · [快速开始](#快速开始) · [安装](#安装)
 
@@ -24,7 +26,7 @@
 
 > **① 核对说法** → **② 定位证据** → **③ 识别缺口** → **④ 连续追问** → **⑤ 稳妥修复**
 >
-> Claim-Evidence Matrix · 风险分级 · 2–4 层追问 · 防夸大回答 · 材料修改动作
+> 说法—证据矩阵 · 风险分级 · 2–4 层追问 · 防夸大回答 · 材料修改动作
 
 默认结果直接在对话中反馈，不会擅自生成一批 Markdown 文件。只有用户明确要求导出时，才使用 `assets/` 中的模板生成材料包。
 
@@ -32,7 +34,7 @@
 
 | 能力 | 具体作用 |
 | --- | --- |
-| Claim-Evidence Matrix | 逐条核对项目说法与 README、PPT、报告、代码或图表证据 |
+| 说法—证据矩阵 | 逐条核对项目说法与 README、PPT、报告、代码或图表证据 |
 | 高风险缺口 | 找出最容易被追问的数据、贡献、创新、边界与复现问题 |
 | 连续追问链 | 围绕同一缺口连续追问 2–4 层，而不是堆一串散题 |
 | 防守型回答 | 承认真实边界、说明已有依据、突出本人贡献，不替用户编造事实 |
@@ -42,7 +44,7 @@
 完整审查固定按以下顺序输出：
 
 1. 项目一句话定位
-2. Claim-Evidence Matrix
+2. 说法—证据矩阵
 3. 高风险缺口（最多 5 项）
 4. 连续追问链
 5. 防守型回答策略
@@ -73,7 +75,7 @@
 
 以“校园综合能源系统源网荷储展示平台”为例。材料说明网页展示光伏、负荷、储能 SOC 和能量流，数据来自典型工况与课程假设，尚未提供真实校园数据、后端接口或优化模型。
 
-| Claim / 项目说法 | Evidence / 材料依据 | Evidence status / 证据状态 | Gap / 缺口 | Risk basis / 风险依据 | Risk |
+| 项目说法 | 材料依据 | 证据状态 | 缺口 | 风险依据 | 风险等级 |
 | --- | --- | --- | --- | --- | --- |
 | 网页能够展示源网荷储典型日运行状态 | 项目摘要中的功能说明 | `Material-missing` | 只有功能自述，缺少运行截图与复现步骤 | `Material-derived` | Medium |
 | 项目属于“仿真平台” | 项目名称与简介 | `Material-missing` | 未说明 SOC、功率平衡和调度结果如何计算 | `Material-derived` | High |
@@ -97,7 +99,7 @@
 
 ```text
 请用“严刑拷打”强度模拟答辩老师。
-先做 Claim-Evidence Matrix，再指出高风险缺口，并围绕每个缺口连续追问 3 层。
+先做 说法—证据矩阵，再指出高风险缺口，并围绕每个缺口连续追问 3 层。
 最后给出稳妥回答和材料修改建议，不要替我编造材料中没有的信息。
 ```
 
@@ -126,20 +128,20 @@
 
 ## 兼容性
 
-这是一个可移植的 `SKILL.md` 项目，不绑定单一 Agent。只要 Agent 支持技能目录，或能够按要求读取本地指令文件，就可以使用。
+这是一个可移植的 `SKILL.md` 项目，不绑定单一 智能体。只要 智能体支持技能目录，或能够按要求读取本地指令文件，就可以使用。
 
-| Agent / 方式 | 默认目录 | 安装参数 |
+| 智能体 / 方式 | 默认目录 | 安装参数 |
 | --- | --- | --- |
 | Codex | `~/.codex/skills` | `codex` |
-| 共享 Agent Skills | `~/.agents/skills` | `agents` |
+| 共享技能目录 | `~/.agents/skills` | `agents` |
 | Claude Code | `~/.claude/skills` | `claude` |
 | Gemini CLI | `~/.gemini/skills` | `gemini` |
 | GitHub Copilot CLI | `~/.copilot/skills` | `copilot` |
 | 项目内共享 | `<项目>/.agents/skills` | `project` |
 
-目录依据可查阅 [Claude Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)、[Gemini CLI Agent Skills](https://geminicli.com/docs/cli/using-agent-skills/) 和 [GitHub Copilot Agent Skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) 官方文档。
+目录依据可查阅 [Claude 技能文档](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)、[Gemini CLI 技能文档](https://geminicli.com/docs/cli/using-agent-skills/) 和 [GitHub Copilot 技能文档](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills)。
 
-不同 Agent 的自动发现规则仍可能随版本变化。如果技能没有被自动触发，请明确提到 `defense-beating-simulator`，或让 Agent 依次读取：
+不同智能体的自动发现规则仍可能随版本变化。如果技能没有被自动触发，请明确提到 `defense-beating-simulator`，或让智能体依次读取：
 
 ```text
 AGENTS.md → SKILL.md → references/中与项目类型对应的文件
@@ -172,7 +174,7 @@ macOS / Linux：
 # Codex
 sh install.sh --agent codex --force
 
-# 共享 Agent Skills；也可改为 claude / gemini / copilot
+# 共享智能体技能目录；也可改为 claude / gemini / copilot
 sh install.sh --agent agents --force
 ```
 
@@ -189,14 +191,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 `
   -Agent project -Destination "D:\YourProject\.agents\skills" -Force
 ```
 
-安装脚本只复制运行所需的 `SKILL.md`、Agent 入口、`references/`、`assets/` 和许可证，不会把测试、示例、CI 或开发缓存复制到用户技能目录。
+安装脚本只复制运行所需的 `SKILL.md`、智能体入口、`references/`、`assets/` 和许可证，不会把测试、示例、CI 或开发缓存复制到用户技能目录。
 
 ## 仓库结构
 
 ```text
 defense-beating-simulator/
 ├── SKILL.md                   # 唯一规范：触发、流程、证据标签和安全边界
-├── AGENTS.md                  # 通用 Agent 入口与安装目录说明
+├── AGENTS.md                  # 通用 智能体入口与安装目录说明
 ├── CLAUDE.md                  # Claude Code 薄入口
 ├── GEMINI.md                  # Gemini CLI 薄入口
 ├── agents/openai.yaml         # Codex 展示与默认调用信息
@@ -219,13 +221,13 @@ python scripts/validate_skill.py
 python -m unittest discover -s tests
 ```
 
-保存一次 Agent 回答后，可用回归规则检查输出结构：
+保存一次智能体回答后，可用回归规则检查输出结构：
 
 ```bash
 python scripts/evaluate_response.py --eval-id explicit_01 --response response.md
 ```
 
-GitHub Actions 会在 Linux 和 Windows 上验证 Skill 结构、Python 打包、单元测试与安装脚本的实际复制结果。
+GitHub Actions 会在 Linux 和 Windows 上验证技能结构、Python 打包、单元测试与安装脚本的实际复制结果。
 
 ## 安全边界
 
@@ -236,12 +238,12 @@ GitHub Actions 会在 Linux 和 Windows 上验证 Skill 结构、Python 打包�
 - 不把模型微调或模块替换包装成原创模型。
 - 不保证答辩通过，输出只是准备辅助，不能替代导师反馈和真实评委判断。
 
-## GitHub 信息建议
+## GitHub 仓库信息建议
 
 建议 About 描述：
 
 ```text
-A portable Agent Skill for evidence-first project defense review, follow-up questioning, answer scoring, and material repair.
+用于项目答辩证据审查、连续追问、回答评分与材料修复的可移植智能体技能。
 ```
 
 建议 Topics：
@@ -253,4 +255,4 @@ interview-prep  red-team  codex  claude-code  gemini-cli  github-copilot
 
 ## 许可证
 
-[MIT License](LICENSE)
+[MIT 许可证](LICENSE)
